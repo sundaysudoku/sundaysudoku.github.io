@@ -19,9 +19,11 @@ data class Progress(
 
     fun xpOn(today: Long): Int = if (lastDay == today) xpOnLastDay else 0
 
+    /** The first lesson of every unit is open, so a learner can start at any topic. */
     fun isUnlocked(lessonId: String): Boolean {
-        val index = Course.lessons.indexOfFirst { it.id == lessonId }
-        return index == 0 || Course.lessons[index - 1].id in completed
+        val lessons = Course.unitOf(lessonId).lessons
+        val index = lessons.indexOfFirst { it.id == lessonId }
+        return index == 0 || lessons[index - 1].id in completed
     }
 
     /** Records a finished session. [lessonId] is null for a review session. */

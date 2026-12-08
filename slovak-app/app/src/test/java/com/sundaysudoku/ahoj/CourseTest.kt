@@ -52,15 +52,17 @@ class CourseTest {
     fun progressTracksStreakUnlocksAndMistakes() {
         var p = Progress()
         assertTrue(p.isUnlocked("u1l1"))
+        assertTrue(p.isUnlocked("u5l1"))
         assertFalse(p.isUnlocked("u1l2"))
+        assertFalse(p.isUnlocked("u5l3"))
 
-        p = p.finish("u1l1", 10, wrong = listOf("ahoj"), right = listOf("ahoj", "dovidenia"), today = 100)
+        p = p.finish("u1l1", 10, wrong = listOf("variť"), right = listOf("variť", "vstávať"), today = 100)
         assertTrue(p.isUnlocked("u1l2"))
         assertEquals(1, p.streakOn(100))
         assertEquals(10, p.xpOn(100))
-        assertEquals(mapOf("ahoj" to 1), p.mistakes)
+        assertEquals(mapOf("variť" to 1), p.mistakes)
 
-        p = p.finish(null, 5, wrong = emptyList(), right = listOf("ahoj"), today = 101)
+        p = p.finish(null, 5, wrong = emptyList(), right = listOf("variť"), today = 101)
         assertEquals(2, p.streakOn(101))
         assertEquals(5, p.xpOn(101))
         assertEquals(15, p.xp)

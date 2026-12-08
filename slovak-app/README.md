@@ -1,10 +1,10 @@
-# Ahoj! – học tiếng Slovak cho người Việt
+# Ahoj! – học tiếng Slovak trình độ A2 cho người Việt
 
 App Android (Kotlin + Jetpack Compose) chạy offline, giao diện và giải thích bằng tiếng Việt.
 
 ## Thiết kế
 
-- **Bản đồ bài học**: 6 chặng (Chào hỏi, Số đếm, Gia đình, Đồ ăn và đồ uống, Du lịch, Cuộc sống hằng ngày), mỗi chặng 3 bài, mở khóa lần lượt. Mỗi chặng có một mẹo ngắn về phát âm hoặc ngữ pháp.
+- **Bản đồ bài học**: 8 chặng trình độ A2 (Một ngày của tôi, Thì quá khứ, Tương lai và dự định, Mua sắm, Sức khỏe, Đi lại trong thành phố, Công việc và giấy tờ, Mô tả và thời tiết), mỗi chặng 3 bài. Bài đầu của mỗi chặng mở sẵn, các bài sau mở lần lượt. Mỗi chặng có một mẹo ngữ pháp ngắn.
 - **Dạng bài**: chọn nghĩa, chọn từ Slovak, nghe rồi chọn (giọng đọc TTS của máy), ghép cặp, xếp từ thành câu, gõ lại (có hàng phím chữ có dấu, bỏ qua lỗi thiếu dấu nhưng có nhắc).
 - **Động lực**: XP, mục tiêu 30 XP mỗi ngày, chuỗi ngày học, 5 tim mỗi bài. Câu sai được hỏi lại ở cuối bài.
 - **Ôn tập**: lấy các mục đã học, ưu tiên mục hay sai nhất, không mất tim.
