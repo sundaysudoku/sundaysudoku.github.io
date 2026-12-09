@@ -90,11 +90,43 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** What is on screen: the map, or a session. [lessonId] null means review. */
+const val PASS_PERCENT = 70
+
+private enum class Kind { LESSON, REVIEW, EXAM }
+
+/** What is on screen: the map, or a run of exercises. */
 private sealed interface Screen {
     data object Home : Screen
-    data class Session(val lessonId: String?) : Screen
+    data class Run(val kind: Kind, val lessonId: String? = null) : Screen
 }
+
+private class Plan(
+    val title: String,
+    val exercises: List<Exercise>,
+    val hearts: Int? = null,
+    val scored: Boolean = false,
+    val sections: List<String>? = null,
+)
+
+private fun plan(run: Screen.Run, progress: Progress, tts: Boolean): Plan {
+    val everything = Course.lessons.flatMap { it.items }
+    return when (run.kind) {
+        Kind.REVIEW -> Plan("Ôn tập", LessonBuilder.build(progress.reviewItems(), everything, tts))
+        Kind.EXAM -> Plan("Đề thi thử A2", MockExam.exercises, scored = true, sections = MockExam.sections)
+        Kind.LESSON -> {
+            val lesson = Course.lesson(run.lessonId!!)
+            val unit = Course.unitOf(lesson.id)
+            when (lesson.skill) {
+                Skill.VOCAB -> Plan(lesson.title, LessonBuilder.build(lesson.items, unit.allItems, tts), hearts = 5)
+                Skill.TEST -> Plan("${lesson.title}: ${unit.title}", Course.unitTest(unit), scored = true)
+                else -> Plan(lesson.title, lesson.tasks)
+            }
+        }
+    }
+}
+
+private fun points(value: Float): String =
+    if (value == value.toInt().toFloat()) value.toInt().toString() else String.format("%.1f", value)
 
 @Composable
 fun App(store: ProgressStore, speaker: Speaker) {
@@ -105,26 +137,51 @@ fun App(store: ProgressStore, speaker: Speaker) {
         Screen.Home -> HomeScreen(
             progress = progress,
             speakerMissing = speaker.checked && !speaker.available,
-            onLesson = { screen = Screen.Session(it) },
-            onReview = { screen = Screen.Session(null) },
+            onLesson = { screen = Screen.Run(Kind.LESSON, it) },
+            onReview = { screen = Screen.Run(Kind.REVIEW) },
+            onExam = { screen = Screen.Run(Kind.EXAM) },
         )
 
-        is Screen.Session -> {
-            val lesson = current.lessonId?.let { Course.lesson(it) }
-            val items = remember(current) { lesson?.items ?: progress.reviewItems() }
-            val pool = remember(current) {
-                if (lesson != null) Course.unitOf(lesson.id).allItems else Course.lessons.flatMap { it.items }
-            }
+        is Screen.Run -> {
+            val plan = remember(current) { plan(current, progress, speaker.available) }
             SessionScreen(
-                title = lesson?.title ?: "Ôn tập",
-                items = items,
-                pool = pool,
+                title = plan.title,
+                exercises = plan.exercises,
                 speaker = speaker,
-                hearts = if (lesson != null) 5 else null,
-                progress = progress,
-                onFinish = { earnedXp, wrong, right ->
-                    progress = progress.finish(current.lessonId, earnedXp, wrong, right, today())
-                    store.save(progress)
+                hearts = plan.hearts,
+                exam = plan.scored,
+                sections = plan.sections,
+                onFinish = { result ->
+                    val passed = !plan.scored || result.percent >= PASS_PERCENT
+                    val xp = when {
+                        current.kind == Kind.EXAM -> if (passed) 50 else 10
+                        current.kind == Kind.REVIEW -> 5
+                        plan.scored -> if (passed) 20 else 5
+                        result.wrong.isEmpty() -> 15
+                        else -> 10
+                    }
+                    var updated = progress.finish(
+                        lessonId = if (passed) current.lessonId else null,
+                        earnedXp = xp,
+                        wrong = result.wrong,
+                        right = result.right,
+                        today = today(),
+                    )
+                    if (current.kind == Kind.EXAM) {
+                        updated = updated.copy(examBest = maxOf(updated.examBest, result.percent))
+                    }
+                    progress = updated
+                    store.save(updated)
+                    buildList {
+                        if (plan.scored) {
+                            add("Điểm: ${result.percent}%")
+                            add(if (passed) "Đạt (cần $PASS_PERCENT%)" else "Chưa đạt, cần $PASS_PERCENT%")
+                            result.sections.forEach { add("${it.name}: ${points(it.earned)}/${it.total}") }
+                        }
+                        add("+$xp XP")
+                        add("Chuỗi ngày học: ${updated.streakOn(today())} ngày")
+                        if (!plan.scored && result.wrong.isNotEmpty()) add("Cần ôn thêm ${result.wrong.size} mục.")
+                    }
                 },
                 onClose = { screen = Screen.Home },
             )
@@ -138,6 +195,7 @@ private fun HomeScreen(
     speakerMissing: Boolean,
     onLesson: (String) -> Unit,
     onReview: () -> Unit,
+    onExam: () -> Unit,
 ) {
     val today = today()
     Column(Modifier.fillMaxSize()) {
@@ -160,6 +218,7 @@ private fun HomeScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             item { DailyGoal(progress.xpOn(today)) }
+            item { ExamCard(progress.examBest, onExam) }
             if (speakerMissing) {
                 item {
                     Note(
@@ -170,17 +229,13 @@ private fun HomeScreen(
             }
             Course.units.forEachIndexed { unitIndex, unit ->
                 item(key = unit.id) { UnitHeader(unitIndex + 1, unit) }
-                unit.lessons.forEachIndexed { lessonIndex, lesson ->
+                unit.path.forEachIndexed { lessonIndex, lesson ->
                     item(key = lesson.id) {
                         LessonNode(
                             lesson = lesson,
                             done = lesson.id in progress.completed,
                             unlocked = progress.isUnlocked(lesson.id),
-                            shift = when (lessonIndex % 3) {
-                                0 -> -60
-                                1 -> 0
-                                else -> 60
-                            },
+                            shift = listOf(-60, 0, 60, 0)[lessonIndex % 4],
                             onClick = { onLesson(lesson.id) },
                         )
                     }
@@ -191,7 +246,7 @@ private fun HomeScreen(
 
         Button(
             onClick = onReview,
-            enabled = progress.completed.isNotEmpty(),
+            enabled = progress.reviewItems(1).isNotEmpty(),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(20.dp)
@@ -237,6 +292,28 @@ private fun DailyGoal(xpToday: Int) {
             color = Amber,
             trackColor = GreySoft,
         )
+    }
+}
+
+@Composable
+private fun ExamCard(best: Int, onExam: () -> Unit) {
+    Column(
+        Modifier
+            .padding(top = 12.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(Color.White)
+            .padding(16.dp)
+    ) {
+        Text("🎓  Đề thi thử A2", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Đọc và ngữ pháp, nghe, viết, nói theo cấu trúc đề mẫu. Cần $PASS_PERCENT% để đạt." +
+                if (best > 0) " Điểm cao nhất của bạn: $best%." else "",
+            fontSize = 14.sp,
+        )
+        Spacer(Modifier.height(10.dp))
+        BigButton("Làm đề thi thử", onClick = onExam)
     }
 }
 
@@ -296,7 +373,7 @@ private fun LessonNode(lesson: Lesson, done: Boolean, unlocked: Boolean, shift: 
                 Text(
                     text = when {
                         done -> "✓"
-                        unlocked -> "▶"
+                        unlocked -> lesson.skill.icon
                         else -> "🔒"
                     },
                     fontSize = 26.sp,

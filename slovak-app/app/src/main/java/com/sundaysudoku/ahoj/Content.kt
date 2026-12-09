@@ -1,9 +1,22 @@
 package com.sundaysudoku.ahoj
 
+import kotlin.random.Random
+
 /** One thing to learn: a Slovak word or sentence and its Vietnamese meaning. */
 data class Item(val sk: String, val vi: String, val sentence: Boolean = false)
 
-data class Lesson(val id: String, val title: String, val items: List<Item>)
+enum class Skill(val icon: String) {
+    VOCAB("📖"), GRAMMAR("🧩"), READING("👓"), LISTENING("🎧"), WRITING("✍️"), SPEAKING("🗣️"), TEST("🏁")
+}
+
+/** A vocabulary lesson is generated from [items]; every other skill runs its authored [tasks]. */
+data class Lesson(
+    val id: String,
+    val title: String,
+    val items: List<Item> = emptyList(),
+    val skill: Skill = Skill.VOCAB,
+    val tasks: List<Exercise> = emptyList(),
+)
 
 data class CourseUnit(
     val id: String,
@@ -11,8 +24,12 @@ data class CourseUnit(
     val tip: String,
     val emoji: String,
     val lessons: List<Lesson>,
+    val skills: List<Lesson> = Skills.of(id),
 ) {
     val allItems: List<Item> get() = lessons.flatMap { it.items }
+
+    /** Everything on the map for this unit, in order, ending with the unit test. */
+    val path: List<Lesson> = lessons + skills + Lesson("${id}test", "Kiểm tra cuối chặng", skill = Skill.TEST)
 }
 
 private fun w(sk: String, vi: String) = Item(sk, vi)
@@ -20,7 +37,7 @@ private fun s(sk: String, vi: String) = Item(sk, vi, sentence = true)
 
 /** The course targets CEFR level A2. */
 object Course {
-    val units: List<CourseUnit> = listOf(
+    private val all: List<CourseUnit> = listOf(
         CourseUnit(
             id = "u1", title = "Một ngày của tôi", emoji = "🌅",
             tip = "Thì hiện tại, ngôi \"tôi\" kết thúc bằng -m: vstávať → vstávam, pracovať → pracujem. Phủ định thêm ne- phía trước: nepijem.",
@@ -337,11 +354,149 @@ object Course {
                 ),
             )
         ),
+        CourseUnit(
+            id = "u9", title = "Gia đình và con người", emoji = "👨‍👩‍👧",
+            tip = "Danh từ có ba giống: đực (otec), cái (matka), trung (dieťa). Từ sở hữu và tính từ đổi theo giống: môj otec, moja matka, moje dieťa.",
+            lessons = listOf(
+                Lesson(
+                    "u9l1", "Người thân", listOf(
+                        w("rodičia", "cha mẹ"),
+                        w("manžel", "chồng"),
+                        w("manželka", "vợ"),
+                        w("syn", "con trai"),
+                        w("dcéra", "con gái"),
+                        w("súrodenec", "anh chị em ruột"),
+                        w("starí rodičia", "ông bà"),
+                        w("dieťa", "đứa trẻ"),
+                    )
+                ),
+                Lesson(
+                    "u9l2", "Tả người", listOf(
+                        w("mladý", "trẻ"),
+                        w("vysoký", "cao"),
+                        w("nízky", "thấp"),
+                        w("štíhly", "gầy, thon"),
+                        w("milý", "dễ mến"),
+                        w("veselý", "vui vẻ"),
+                        w("ženatý", "đã có vợ"),
+                        w("vydatá", "đã có chồng"),
+                    )
+                ),
+            )
+        ),
+        CourseUnit(
+            id = "u10", title = "Nhà ở", emoji = "🏠",
+            tip = "Sau v và na khi chỉ vị trí dùng cách 6 (lokál): byt → v byte, kuchyňa → v kuchyni, stôl → na stole.",
+            lessons = listOf(
+                Lesson(
+                    "u10l1", "Căn hộ", listOf(
+                        w("byt", "căn hộ"),
+                        w("izba", "phòng"),
+                        w("kuchyňa", "bếp"),
+                        w("kúpeľňa", "phòng tắm"),
+                        w("spálňa", "phòng ngủ"),
+                        w("obývačka", "phòng khách"),
+                        w("poschodie", "tầng lầu"),
+                        w("nájom", "tiền thuê nhà"),
+                    )
+                ),
+                Lesson(
+                    "u10l2", "Đồ đạc", listOf(
+                        w("stôl", "bàn"),
+                        w("stolička", "ghế"),
+                        w("posteľ", "giường"),
+                        w("skriňa", "tủ quần áo"),
+                        w("chladnička", "tủ lạnh"),
+                        w("práčka", "máy giặt"),
+                        w("okno", "cửa sổ"),
+                        w("dvere", "cửa ra vào"),
+                    )
+                ),
+            )
+        ),
+        CourseUnit(
+            id = "u11", title = "Ăn uống", emoji = "🍲",
+            tip = "Sau từ chỉ lượng dùng cách 2 (genitív): fľaša vody, kilo ryže, bez cukru. Sau số 5 trở lên dùng cách 2 số nhiều: päť jabĺk.",
+            lessons = listOf(
+                Lesson(
+                    "u11l1", "Thực phẩm", listOf(
+                        w("chlieb", "bánh mì"),
+                        w("mäso", "thịt"),
+                        w("ryža", "cơm, gạo"),
+                        w("zelenina", "rau"),
+                        w("ovocie", "trái cây"),
+                        w("syr", "phô mai"),
+                        w("vajce", "quả trứng"),
+                        w("polievka", "súp"),
+                    )
+                ),
+                Lesson(
+                    "u11l2", "Ở nhà hàng", listOf(
+                        w("raňajky", "bữa sáng"),
+                        w("obed", "bữa trưa"),
+                        w("večera", "bữa tối"),
+                        w("jedálny lístok", "thực đơn"),
+                        w("účet", "phiếu tính tiền"),
+                        w("čašník", "người phục vụ"),
+                        w("chutný", "ngon"),
+                        w("sladký", "ngọt"),
+                    )
+                ),
+            )
+        ),
+        CourseUnit(
+            id = "u12", title = "Học tập và giải trí", emoji = "⚽",
+            tip = "Nói về sở thích: rád (nam) / rada (nữ) + động từ: Rád plávam. Hoặc páči sa mi + danh từ: Páči sa mi tento film.",
+            lessons = listOf(
+                Lesson(
+                    "u12l1", "Thời gian rảnh", listOf(
+                        w("šport", "thể thao"),
+                        w("futbal", "bóng đá"),
+                        w("plávanie", "bơi lội"),
+                        w("kino", "rạp chiếu phim"),
+                        w("hudba", "âm nhạc"),
+                        w("kniha", "quyển sách"),
+                        w("výlet", "chuyến dã ngoại"),
+                        w("voľný čas", "thời gian rảnh"),
+                    )
+                ),
+                Lesson(
+                    "u12l2", "Học tập", listOf(
+                        w("škola", "trường học"),
+                        w("kurz", "khóa học"),
+                        w("skúška", "kỳ thi"),
+                        w("učiteľ", "giáo viên"),
+                        w("študent", "sinh viên"),
+                        w("úloha", "bài tập"),
+                        w("jazyk", "ngôn ngữ"),
+                        w("certifikát", "chứng chỉ"),
+                    )
+                ),
+            )
+        ),
     )
 
+    /** Learning order: people and home first, grammar-heavy tenses in the middle. */
+    private val order = listOf("u9", "u1", "u10", "u11", "u4", "u6", "u5", "u7", "u2", "u3", "u12", "u8")
+
+    val units: List<CourseUnit> = order.map { id -> all.first { it.id == id } }
+
+    /** Vocabulary lessons only; these feed review. */
     val lessons: List<Lesson> = units.flatMap { it.lessons }
 
-    fun lesson(id: String): Lesson = lessons.first { it.id == id }
+    fun lesson(id: String): Lesson = units.flatMap { it.path }.first { it.id == id }
 
-    fun unitOf(lessonId: String): CourseUnit = units.first { u -> u.lessons.any { it.id == lessonId } }
+    fun unitOf(lessonId: String): CourseUnit = units.first { u -> u.path.any { it.id == lessonId } }
+
+    /** End-of-unit test: vocabulary plus a sample of each skill's closed tasks. */
+    fun unitTest(unit: CourseUnit, random: Random = Random): List<Exercise> {
+        val words = unit.allItems.shuffled(random).take(6)
+        val vocab = LessonBuilder.build(words, unit.allItems, tts = false, random = random)
+            .filterIsInstance<Choice>()
+            .take(6)
+        val skills = unit.skills.flatMap { lesson ->
+            lesson.tasks.filter { it is Quiz || it is Gap || it is Build }.shuffled(random).take(3)
+        }
+        return vocab + skills
+    }
 }

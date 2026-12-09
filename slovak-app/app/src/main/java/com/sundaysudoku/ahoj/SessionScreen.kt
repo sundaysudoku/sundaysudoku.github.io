@@ -34,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,44 +50,66 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
-private const val SLOVAK_LETTERS = "áäčďéíĺľňóôŕšťúýž"
+const val SLOVAK_LETTERS = "áäčďéíĺľňóôŕšťúýž"
+
+data class SectionScore(val name: String, val earned: Float, val total: Int)
+
+data class SessionResult(
+    /** Share of points earned on the first attempt, 0 to 100. */
+    val percent: Int,
+    val wrong: Set<String>,
+    val right: Set<String>,
+    val sections: List<SectionScore>,
+)
 
 /**
- * One lesson or review run. [hearts] null means mistakes cost nothing.
- * [onFinish] gets the earned XP and the Slovak text of items answered wrong and right.
+ * One run through [exercises]. [hearts] null means mistakes cost no hearts.
+ * In [exam] mode a wrong answer is not asked again. [sections] names the exam
+ * section of each exercise. [onFinish] saves the result and returns the lines
+ * to show on the end screen.
  */
 @Composable
 fun SessionScreen(
     title: String,
-    items: List<Item>,
-    pool: List<Item>,
+    exercises: List<Exercise>,
     speaker: Speaker,
     hearts: Int?,
-    progress: Progress,
-    onFinish: (earnedXp: Int, wrong: Set<String>, right: Set<String>) -> Unit,
+    exam: Boolean,
+    sections: List<String>?,
+    onFinish: (SessionResult) -> List<String>,
     onClose: () -> Unit,
 ) {
-    val queue = remember { mutableStateListOf<Exercise>().apply { addAll(LessonBuilder.build(items, pool, speaker.available)) } }
-    val total = remember { queue.size }
+    val queue = remember { mutableStateListOf<Exercise>().apply { addAll(exercises) } }
+    val initial = remember { exercises.size }
     var position by remember { mutableIntStateOf(0) }
-    var solved by remember { mutableIntStateOf(0) }
     var heartsLeft by remember { mutableIntStateOf(hearts ?: 0) }
     var answer by remember { mutableStateOf<String?>(null) }
     var verdict by remember { mutableStateOf<Verdict?>(null) }
     val wrong = remember { mutableStateListOf<String>() }
     val right = remember { mutableStateListOf<String>() }
-    var earned by remember { mutableStateOf<Int?>(null) }
+    // Points earned per original exercise, first attempt only.
+    val earned = remember { mutableStateMapOf<Int, Float>() }
+    var endLines by remember { mutableStateOf<List<String>?>(null) }
     var askQuit by remember { mutableStateOf(false) }
 
     val failed = hearts != null && heartsLeft <= 0 && verdict == null
     val finished = position >= queue.size
 
     LaunchedEffect(finished) {
-        if (finished && earned == null) {
-            val xp = if (hearts == null) 5 else if (wrong.isEmpty()) 15 else 10
-            earned = xp
-            onFinish(xp, wrong.toSet(), right.toSet())
+        if (finished && endLines == null) {
+            val totalPoints = exercises.sumOf { it.points }.coerceAtLeast(1)
+            val percent = (earned.values.sum() / totalPoints * 100).roundToInt()
+            val sectionScores = sections.orEmpty().distinct().map { name ->
+                val indices = exercises.indices.filter { sections!![it] == name }
+                SectionScore(
+                    name,
+                    indices.sumOf { (earned[it] ?: 0f).toDouble() }.toFloat(),
+                    indices.sumOf { exercises[it].points },
+                )
+            }
+            endLines = onFinish(SessionResult(percent, wrong.toSet(), right.toSet(), sectionScores))
         }
     }
 
@@ -113,16 +136,20 @@ fun SessionScreen(
         finished -> EndScreen(
             emoji = "🎉",
             headline = "Hoàn thành!",
-            lines = listOf(
-                "+${earned ?: 0} XP",
-                "Chuỗi ngày học: ${progress.streakOn(today())} ngày",
-                if (wrong.isEmpty()) "Không sai câu nào. Výborne!" else "Cần ôn thêm ${wrong.distinct().size} mục.",
-            ),
+            lines = endLines.orEmpty(),
             onClose = onClose,
         )
 
         else -> {
             val exercise = queue[position]
+            val selfPaced = exercise is Info || exercise is Open
+
+            fun advance() {
+                verdict = null
+                answer = null
+                position++
+            }
+
             Column(Modifier.fillMaxSize()) {
                 Row(
                     Modifier
@@ -132,7 +159,7 @@ fun SessionScreen(
                 ) {
                     TextButton(onClick = { askQuit = true }) { Text("✕", fontSize = 20.sp, color = Grey) }
                     LinearProgressIndicator(
-                        progress = { solved.toFloat() / total },
+                        progress = { position.toFloat() / queue.size },
                         modifier = Modifier
                             .weight(1f)
                             .height(12.dp)
@@ -145,6 +172,15 @@ fun SessionScreen(
                         Text("❤️ $heartsLeft", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Red)
                     }
                     Spacer(Modifier.width(8.dp))
+                }
+                if (sections != null && position < initial) {
+                    Text(
+                        sections[position],
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Amber,
+                    )
                 }
 
                 Column(
@@ -168,7 +204,7 @@ fun SessionScreen(
                 Feedback(verdict, Checker.correctAnswer(exercise))
 
                 BigButton(
-                    text = if (verdict == null) "Kiểm tra" else "Tiếp tục",
+                    text = if (verdict == null && !selfPaced) "Kiểm tra" else "Tiếp tục",
                     enabled = answer != null,
                     color = when (verdict?.correct) {
                         null -> Blue
@@ -177,23 +213,25 @@ fun SessionScreen(
                     },
                     modifier = Modifier.padding(20.dp),
                     onClick = {
-                        val current = verdict
-                        if (current == null) {
-                            val result = Checker.check(exercise, answer.orEmpty())
-                            verdict = result
-                            if (result.correct) {
-                                solved++
-                                if (exercise !is Match) right.add(exercise.item.sk)
-                            } else {
-                                if (exercise.item.sk !in wrong) wrong.add(exercise.item.sk)
-                                if (hearts != null) heartsLeft--
-                                queue.add(exercise)
-                            }
-                            if (exercise !is Match) speaker.speak(exercise.item.sk)
+                        if (verdict != null) {
+                            advance()
                         } else {
-                            verdict = null
-                            answer = null
-                            position++
+                            val result = Checker.check(exercise, answer.orEmpty())
+                            if (position < initial) earned[position] = result.fraction * exercise.points
+                            val key = exercise.key
+                            if (result.correct) {
+                                if (key != null) right.add(key)
+                            } else {
+                                if (key != null && key !in wrong) wrong.add(key)
+                                if (hearts != null) heartsLeft--
+                                if (!exam && exercise !is Speak && exercise !is Open) queue.add(exercise)
+                            }
+                            if (selfPaced) {
+                                advance()
+                            } else {
+                                verdict = result
+                                exercise.say?.let { speaker.speak(it) }
+                            }
                         }
                     },
                 )
@@ -257,17 +295,22 @@ private fun ExerciseBody(
         is Match -> MatchBody(exercise, speaker, onAnswer, onSlip)
         is Build -> BuildBody(exercise, locked, onAnswer)
         is TypeIt -> TypeBody(exercise, locked, onAnswer)
+        is Info -> InfoBody(exercise, onAnswer)
+        is Quiz -> QuizBody(exercise, speaker, locked, answer, onAnswer)
+        is Gap -> GapBody(exercise, speaker, locked, onAnswer)
+        is Speak -> SpeakBody(exercise, speaker, locked, answer, onAnswer)
+        is Open -> OpenBody(exercise, speaker, answer, onAnswer)
     }
 }
 
 @Composable
-private fun Instruction(text: String) {
+fun Instruction(text: String) {
     Text(text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(16.dp))
 }
 
 @Composable
-private fun Prompt(text: String, onSpeak: (() -> Unit)? = null) {
+fun Prompt(text: String, onSpeak: (() -> Unit)? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (onSpeak != null) {
             SpeakButton(onSpeak, 48)
@@ -279,14 +322,14 @@ private fun Prompt(text: String, onSpeak: (() -> Unit)? = null) {
 }
 
 @Composable
-private fun SpeakButton(onClick: () -> Unit, size: Int) {
+fun SpeakButton(onClick: () -> Unit, size: Int) {
     Surface(onClick = onClick, shape = CircleShape, color = Blue, modifier = Modifier.size(size.dp)) {
         Box(contentAlignment = Alignment.Center) { Text("🔊", fontSize = (size / 2.4).sp) }
     }
 }
 
 @Composable
-private fun OptionCard(
+fun OptionCard(
     text: String,
     selected: Boolean,
     onClick: () -> Unit,

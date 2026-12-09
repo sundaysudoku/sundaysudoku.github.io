@@ -14,6 +14,8 @@ data class Progress(
     val completed: Set<String> = emptySet(),
     /** Slovak text of an item to how many times it was answered wrong. */
     val mistakes: Map<String, Int> = emptyMap(),
+    /** Best mock exam score in percent. */
+    val examBest: Int = 0,
 ) {
     fun streakOn(today: Long): Int = if (lastDay >= today - 1) streak else 0
 
@@ -21,7 +23,7 @@ data class Progress(
 
     /** The first lesson of every unit is open, so a learner can start at any topic. */
     fun isUnlocked(lessonId: String): Boolean {
-        val lessons = Course.unitOf(lessonId).lessons
+        val lessons = Course.unitOf(lessonId).path
         val index = lessons.indexOfFirst { it.id == lessonId }
         return index == 0 || lessons[index - 1].id in completed
     }
@@ -78,6 +80,7 @@ class ProgressStore(context: Context) {
             val count = entry.substringAfterLast('|').toIntOrNull() ?: return@mapNotNull null
             entry.substringBeforeLast('|') to count
         }.toMap(),
+        examBest = prefs.getInt("examBest", 0),
     )
 
     fun save(progress: Progress) {
@@ -86,6 +89,7 @@ class ProgressStore(context: Context) {
             .putInt("streak", progress.streak)
             .putLong("lastDay", progress.lastDay)
             .putInt("xpOnLastDay", progress.xpOnLastDay)
+            .putInt("examBest", progress.examBest)
             .putStringSet("completed", progress.completed)
             .putStringSet("mistakes", progress.mistakes.map { "${it.key}|${it.value}" }.toSet())
             .apply()

@@ -4,32 +4,84 @@ import java.text.Normalizer
 import kotlin.random.Random
 
 sealed interface Exercise {
-    val item: Item
+    /** Slovak text used to track mistakes for review, when the exercise drills one item. */
+    val key: String? get() = null
+
+    /** Slovak text read aloud after the answer is checked. */
+    val say: String? get() = null
+
+    val points: Int get() = 1
 }
 
 enum class ChoiceKind { SK_TO_VI, VI_TO_SK, LISTEN }
 
 /** Pick one of several options. */
 data class Choice(
-    override val item: Item,
+    val item: Item,
     val kind: ChoiceKind,
     val options: List<String>,
 ) : Exercise {
+    override val key: String get() = item.sk
+    override val say: String get() = item.sk
     val answer: String get() = if (kind == ChoiceKind.SK_TO_VI) item.vi else item.sk
 }
 
 /** Match Slovak words to their meaning. */
-data class Match(val pairs: List<Item>) : Exercise {
-    override val item: Item get() = pairs.first()
-}
+data class Match(val pairs: List<Item>) : Exercise
 
 /** Build the Slovak sentence from a word bank. */
-data class Build(override val item: Item, val tokens: List<String>) : Exercise
+data class Build(val item: Item, val tokens: List<String>) : Exercise {
+    override val key: String get() = item.sk
+    override val say: String get() = item.sk
+}
 
 /** Type the Slovak word. */
-data class TypeIt(override val item: Item) : Exercise
+data class TypeIt(val item: Item) : Exercise {
+    override val key: String get() = item.sk
+    override val say: String get() = item.sk
+}
 
-data class Verdict(val correct: Boolean, val note: String? = null)
+/** A card to read: grammar explanation or exam advice. */
+data class Info(val title: String, val body: String) : Exercise {
+    override val points: Int get() = 0
+}
+
+/** Multiple choice with an optional reading [passage] or [audio] script read by text-to-speech. */
+data class Quiz(
+    val instruction: String,
+    val prompt: String,
+    val options: List<String>,
+    val answer: String,
+    val passage: String? = null,
+    val audio: String? = null,
+) : Exercise
+
+/** Type a word or number, optionally after listening to [audio]. */
+data class Gap(
+    val instruction: String,
+    val prompt: String,
+    val accepted: List<String>,
+    val audio: String? = null,
+) : Exercise
+
+/** Say a Slovak sentence aloud. */
+data class Speak(val sk: String, val vi: String) : Exercise {
+    override val say: String get() = sk
+}
+
+enum class OpenKind { WRITE, SPEAK }
+
+/** Free writing or speaking, compared by the learner against a model answer. */
+data class Open(
+    val kind: OpenKind,
+    val prompt: String,
+    val model: String,
+    val checklist: List<String>,
+    val words: IntRange? = null,
+    override val points: Int = 1,
+) : Exercise
+
+data class Verdict(val correct: Boolean, val note: String? = null, val fraction: Float = if (correct) 1f else 0f)
 
 object Checker {
     fun normalize(text: String): String =
@@ -44,22 +96,45 @@ object Checker {
         is Choice -> Verdict(answer == exercise.answer)
         is Match -> Verdict(true)
         is Build -> Verdict(normalize(answer) == normalize(exercise.item.sk))
-        is TypeIt -> {
-            val given = normalize(answer)
-            val expected = normalize(exercise.item.sk)
-            when {
-                given == expected -> Verdict(true)
-                stripDiacritics(given) == stripDiacritics(expected) ->
-                    Verdict(true, "Đúng rồi, nhưng chú ý dấu: ${exercise.item.sk}")
-                else -> Verdict(false)
-            }
+        is TypeIt -> typed(answer, listOf(exercise.item.sk))
+        is Info -> Verdict(true)
+        is Quiz -> Verdict(answer == exercise.answer)
+        is Gap -> typed(answer, exercise.accepted)
+        is Speak -> Verdict(answer == "ok")
+        is Open -> {
+            val fraction = answer.toFloatOrNull() ?: 0f
+            Verdict(fraction >= 0.6f, fraction = fraction)
+        }
+    }
+
+    private fun typed(answer: String, accepted: List<String>): Verdict {
+        val given = normalize(answer)
+        val exact = accepted.any { normalize(it) == given }
+        val close = accepted.firstOrNull { stripDiacritics(normalize(it)) == stripDiacritics(given) }
+        return when {
+            exact -> Verdict(true)
+            close != null -> Verdict(true, "Đúng rồi, nhưng chú ý dấu: $close")
+            else -> Verdict(false)
+        }
+    }
+
+    /** True when speech recognition [heard] something close enough to [expected]. */
+    fun spoken(expected: String, heard: List<String>): Boolean {
+        val wanted = tokens(stripDiacritics(expected))
+        return heard.any { attempt ->
+            val got = tokens(stripDiacritics(attempt)).toSet()
+            wanted.count { it in got } >= wanted.size * 0.7
         }
     }
 
     fun correctAnswer(exercise: Exercise): String = when (exercise) {
         is Choice -> exercise.answer
-        is Match -> ""
-        is Build, is TypeIt -> exercise.item.sk
+        is Build -> exercise.item.sk
+        is TypeIt -> exercise.item.sk
+        is Quiz -> exercise.answer
+        is Gap -> exercise.accepted.first()
+        is Speak -> exercise.sk
+        is Match, is Info, is Open -> ""
     }
 }
 
@@ -110,3 +185,36 @@ object LessonBuilder {
         return Build(item, (answer + extra).shuffled(random))
     }
 }
+
+// Short builders that keep the authored course content readable.
+
+fun q(prompt: String, answer: String, vararg wrong: String, instruction: String = "Chọn đáp án đúng") =
+    Quiz(instruction, prompt, listOf(answer) + wrong, answer)
+
+fun read(passage: String, prompt: String, answer: String, vararg wrong: String) =
+    Quiz("Đọc và trả lời", prompt, listOf(answer) + wrong, answer, passage = passage)
+
+fun sign(notice: String, answer: String, vararg wrong: String) =
+    Quiz("Bạn thấy thông báo này ở đâu?", notice, listOf(answer) + wrong, answer)
+
+fun hear(audio: String, prompt: String, answer: String, vararg wrong: String) =
+    Quiz("Nghe và trả lời", prompt, listOf(answer) + wrong, answer, audio = audio)
+
+fun react(audio: String, answer: String, vararg wrong: String) =
+    Quiz("Nghe và chọn câu đáp phù hợp", "", listOf(answer) + wrong, answer, audio = audio)
+
+fun gap(prompt: String, vararg accepted: String) =
+    Gap("Viết dạng đúng của từ trong ngoặc", prompt, accepted.toList())
+
+fun hearGap(audio: String, prompt: String, vararg accepted: String) =
+    Gap("Nghe và điền một từ hoặc một số", prompt, accepted.toList(), audio = audio)
+
+fun order(vi: String, sk: String) = Build(Item(sk, vi, sentence = true), Checker.tokens(sk).shuffled())
+
+fun say(sk: String, vi: String) = Speak(sk, vi)
+
+fun write(prompt: String, model: String, vararg checklist: String, words: IntRange, points: Int = 1) =
+    Open(OpenKind.WRITE, prompt, model, checklist.toList(), words, points)
+
+fun talk(prompt: String, model: String, vararg checklist: String, points: Int = 1) =
+    Open(OpenKind.SPEAK, prompt, model, checklist.toList(), points = points)
