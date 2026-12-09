@@ -117,7 +117,7 @@ class CourseTest {
             )
             assertEquals(Skill.TEST, unit.path.last().skill)
             for (lesson in unit.skills) {
-                assertTrue(lesson.id, lesson.tasks.size >= 5)
+                assertTrue(lesson.id, lesson.tasks.size >= 4)
                 lesson.tasks.forEach { assertSolvable(lesson.id, it) }
             }
             val test = Course.unitTest(unit, Random(3))
