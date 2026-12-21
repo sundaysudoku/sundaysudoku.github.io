@@ -1,6 +1,6 @@
 // Keeps the whole app on the phone so it works offline.
 // VERSION is a hash of the files below; run `node tools/ahoj/check.mjs --stamp` after changing any of them.
-const VERSION = '019503ce7a87';
+const VERSION = 'aadb51bedcfa';
 const FILES = [
   './', 'app.css', 'app.js', 'logic.js', 'audio.js', 'content.json', 'manifest.webmanifest',
   'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'audio/index.json',

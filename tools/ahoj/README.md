@@ -33,9 +33,9 @@ cd ahoj && java -cp ../export.jar com.sundaysudoku.ahoj.ExportKt
 
 ## Thu lại giọng đọc
 
-Cần `pip install piper-tts`, `ffmpeg` và giọng
-[sk_SK-lili-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/sk/sk_SK/lili/medium) (dữ liệu giấy phép CC0):
+Giọng đọc do máy tạo bằng [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (giấy phép OpenRAIL-M).
+Cần `pip install supertonic` và `ffmpeg`:
 
 ```
-python tools/ahoj/make_audio.py sk_SK-lili-medium.onnx
+python tools/ahoj/make_audio.py
 ```

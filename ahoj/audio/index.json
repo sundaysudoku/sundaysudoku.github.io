@@ -2,1991 +2,1991 @@
 "rodičia": [
 "u9",
 0,
-6374
+6912
 ],
 "manžel": [
 "u9",
-6374,
-6583
+6912,
+6912
 ],
 "manželka": [
 "u9",
-12957,
-7210
+13824,
+7488
 ],
 "syn": [
 "u9",
-20167,
-4911
+21312,
+6336
 ],
 "dcéra": [
 "u9",
-25078,
-5433
+27648,
+6624
 ],
 "súrodenec": [
 "u9",
-30511,
-7837
+34272,
+7200
 ],
 "starí rodičia": [
 "u9",
-38348,
-7837
+41472,
+9120
 ],
 "dieťa": [
 "u9",
-46185,
-6374
+50592,
+6624
 ],
 "mladý": [
 "u9",
-52559,
-6165
+57216,
+6624
 ],
 "vysoký": [
 "u9",
-58724,
-7105
+63840,
+6624
 ],
 "nízky": [
 "u9",
-65829,
-6478
+70464,
+6624
 ],
 "štíhly": [
 "u9",
-72307,
-6374
+77088,
+6912
 ],
 "milý": [
 "u9",
-78681,
-6165
+84000,
+6336
 ],
 "veselý": [
 "u9",
-84846,
-6792
+90336,
+6624
 ],
 "ženatý": [
 "u9",
-91638,
-6896
+96960,
+6912
 ],
 "vydatá": [
 "u9",
-98534,
-6687
+103872,
+6912
 ],
 "Toto je moja rodina. Môj otec má šesťdesiat rokov a je lekár. Moja mama je učiteľka. Mám jedného brata a dve sestry.": [
 "u9",
-105221,
-43050
+110784,
+48960
 ],
 "Moja sestra sa volá Eva a má dvadsaťpäť rokov.": [
 "u9",
-148271,
-15778
+159744,
+21984
 ],
 "Koľko máte rokov?": [
 "u9",
-164049,
-8777
+181728,
+9408
 ],
 "Ste ženatý?": [
 "u9",
-172826,
-7523
+191136,
+8064
 ],
 "Odkiaľ ste?": [
 "u9",
-180349,
-6687
+199200,
+7776
 ],
 "Moji rodičia žijú vo Vietname.": [
 "u9",
-187036,
-11494
+206976,
+13920
 ],
 "Mám jedného brata a dve sestry.": [
 "u9",
-198530,
-12121
+220896,
+13632
 ],
 "Moja dcéra má štyri roky.": [
 "u9",
-210651,
-10449
+234528,
+11712
 ],
 "Volám sa Minh a mám tridsaťpäť rokov. Som ženatý. Moja manželka sa volá Lan a pracuje v obchode. Máme dve deti, syna a dcéru. Syn má osem rokov a dcéra štyri roky. Bývame v Bratislave. Moji rodičia žijú vo Vietname.": [
 "u9",
-221100,
-79830
+246240,
+88800
 ],
 "Volám sa Minh a som z Vietnamu.": [
 "u9",
-300930,
-11285
+335040,
+14208
 ],
 "Som ženatý a mám dve deti.": [
 "u9",
-312215,
-11076
+349248,
+12768
 ],
 "Moja manželka pracuje v obchode.": [
 "u9",
-323291,
-11807
+362016,
+14496
 ],
 "Mám malú rodinu. Som ženatý, moja manželka sa volá Lan. Máme dve deti. Syn má osem rokov a chodí do školy. Dcéra má štyri roky. Moji rodičia a brat žijú vo Vietname. Telefonujeme každý týždeň.": [
 "u9",
-335098,
-74397
+376512,
+79392
 ],
 "Na obrázku vidím rodinu. Sú štyria: otec, mama a dve deti. Sedia pri stole a večerajú. Mama nalieva čaj. Deti sa smejú. Myslím si, že sú šťastní.": [
 "u9",
-409495,
-61127
+455904,
+66528
 ],
 "vstávať": [
 "u1",
 0,
-7210
+7488
 ],
 "raňajkovať": [
 "u1",
-7210,
-7628
+7488,
+8352
 ],
 "pracovať": [
 "u1",
-14838,
-6792
+15840,
+7488
 ],
 "obedovať": [
 "u1",
-21630,
-7314
+23328,
+7200
 ],
 "nakupovať": [
 "u1",
-28944,
-7732
+30528,
+7776
 ],
 "variť": [
 "u1",
-36676,
-6269
+38304,
+6624
 ],
 "oddychovať": [
 "u1",
-42945,
-7314
+44928,
+7488
 ],
 "vždy": [
 "u1",
-50259,
-5747
+52416,
+6624
 ],
 "často": [
 "u1",
-56006,
-6165
+59040,
+6624
 ],
 "niekedy": [
 "u1",
-62171,
-6269
+65664,
+6624
 ],
 "zriedka": [
 "u1",
-68440,
-6478
+72288,
+6912
 ],
 "nikdy": [
 "u1",
-74918,
-6060
+79200,
+6336
 ],
 "zvyčajne": [
 "u1",
-80978,
-6687
+85536,
+7488
 ],
 "každý deň": [
 "u1",
-87665,
-6896
+93024,
+7776
 ],
 "Vstávam o siedmej.": [
 "u1",
-94561,
-8777
+100800,
+9984
 ],
 "Raňajkujem doma.": [
 "u1",
-103338,
-7732
+110784,
+9408
 ],
 "Do práce chodím autobusom.": [
 "u1",
-111070,
-11076
+120192,
+11712
 ],
 "Večer varím večeru.": [
 "u1",
-122146,
-8777
+131904,
+10272
 ],
 "Cez víkend oddychujem.": [
 "u1",
-130923,
-10136
+142176,
+10272
 ],
 "Nikdy nepijem kávu večer.": [
 "u1",
-141059,
-10867
+152448,
+11904
 ],
 "Čo robíš cez víkend?": [
 "u1",
-151926,
-9195
+164352,
+10272
 ],
 "Dobrý deň, tu je zubná ambulancia. Ordinujeme v pondelok, utorok, štvrtok a piatok od ôsmej do tretej. V stredu je zatvorené.": [
 "u1",
-161121,
-43050
+174624,
+49824
 ],
 "Čo robíš v sobotu ráno? V sobotu dlho spím. Vstávam až o deviatej. Potom idem na trh a kupujem zeleninu.": [
 "u1",
-204171,
-40124
+224448,
+44832
 ],
 "O koľkej vstávate?": [
 "u1",
-244295,
-8882
+269280,
+10560
 ],
 "Čo robíte cez víkend?": [
 "u1",
-253177,
-9509
+279840,
+10272
 ],
 "Každý deň vstávam o šiestej.": [
 "u1",
-262686,
-10971
+290112,
+13920
 ],
 "Po práci idem nakupovať.": [
 "u1",
-273657,
-10553
+304032,
+11424
 ],
 "Večer sa učím slovenčinu.": [
 "u1",
-284210,
-10971
+315456,
+12480
 ],
 "Každý deň vstávam o šiestej. Raňajkujem doma a pijem kávu. Do práce chodím autobusom. Pracujem od ôsmej do piatej. Na obed jem v práci. Po práci nakupujem a potom varím večeru. Večer sa učím slovenčinu alebo telefonujem s rodinou. Cez víkend oddychujem a niekedy idem do mesta. Spať chodím o desiatej.": [
 "u1",
-295181,
-106266
+327936,
+123360
 ],
 "Vstávam o šiestej. Raňajkujem a idem do práce autobusom. Pracujem od ôsmej do štvrtej. Po práci nakupujem a varím. Večer som s rodinou a učím sa slovenčinu. Spať chodím o desiatej.": [
 "u1",
-401447,
-66978
+451296,
+76032
 ],
 "Na obrázku vidím kuchyňu. Je ráno, sedem hodín. Muž sedí pri stole, pije kávu a číta noviny. Žena pripravuje raňajky. Myslím si, že potom idú do práce.": [
 "u1",
-468425,
-58828
+527328,
+65472
 ],
 "byt": [
 "u10",
 0,
-5851
+6336
 ],
 "izba": [
 "u10",
-5851,
-6060
+6336,
+6624
 ],
 "kuchyňa": [
 "u10",
-11911,
-5747
+12960,
+6624
 ],
 "kúpeľňa": [
 "u10",
-17658,
-6165
+19584,
+7200
 ],
 "spálňa": [
 "u10",
-23823,
-6374
+26784,
+7200
 ],
 "obývačka": [
 "u10",
-30197,
-7105
+33984,
+7488
 ],
 "poschodie": [
 "u10",
-37302,
-6374
+41472,
+7200
 ],
 "nájom": [
 "u10",
-43676,
-6269
+48672,
+6624
 ],
 "stôl": [
 "u10",
-49945,
-6269
+55296,
+6336
 ],
 "stolička": [
 "u10",
-56214,
-7001
+61632,
+7488
 ],
 "posteľ": [
 "u10",
-63215,
-6060
+69120,
+6624
 ],
 "skriňa": [
 "u10",
-69275,
-6269
+75744,
+6912
 ],
 "chladnička": [
 "u10",
-75544,
-6896
+82656,
+7776
 ],
 "práčka": [
 "u10",
-82440,
-6269
+90432,
+6912
 ],
 "okno": [
 "u10",
-88709,
-5642
+97344,
+6336
 ],
 "dvere": [
 "u10",
-94351,
-6165
+103680,
+6624
 ],
 "Dobrý deň, volám kvôli bytu. Je ešte voľný? Áno, je voľný. Koľko stojí nájom? Päťsto osemdesiat eur mesačne. Môžem prísť pozrieť zajtra o piatej? Áno, samozrejme.": [
 "u10",
-100516,
-67082
+110304,
+68544
 ],
 "Moja adresa je Hlavná ulica dvadsaťsedem, tretie poschodie.": [
 "u10",
-167598,
-18390
+178848,
+24480
 ],
 "Kde bývate?": [
 "u10",
-185988,
-7628
+203328,
+7488
 ],
 "Máte v byte práčku?": [
 "u10",
-193616,
-9195
+210816,
+9984
 ],
 "Bývam v malom byte v Bratislave.": [
 "u10",
-202811,
-10971
+220800,
+14496
 ],
 "V kuchyni je chladnička a práčka.": [
 "u10",
-213782,
-11285
+235296,
+14688
 ],
 "Byt je na treťom poschodí.": [
 "u10",
-225067,
-9927
+249984,
+11712
 ],
 "Dobrý deň, volám sa Minh Nguyen a hľadám byt v Bratislave. Videl som váš inzerát na internete. Mám záujem o dvojizbový byt v Petržalke. Je ešte voľný? Koľko stojí nájom s energiami? Pracujem v reštaurácii a bývam sám. Môžem prísť pozrieť byt v sobotu ráno? Ďakujem za odpoveď. S pozdravom Minh Nguyen": [
 "u10",
-234994,
-105535
+261696,
+122496
 ],
 "Bývam v dvojizbovom byte.": [
 "u10",
-340529,
-10449
+384192,
+11904
 ],
 "Koľko stojí nájom?": [
 "u10",
-350978,
-8046
+396096,
+9696
 ],
 "Bývam v Bratislave v malom byte. Byt má dve izby, kuchyňu a kúpeľňu. V obývačke je stôl, gauč a televízor. V spálni je posteľ a skriňa. Byt je na druhom poschodí. Páči sa mi, lebo je blízko centra.": [
 "u10",
-359024,
-69695
+405792,
+77376
 ],
 "Dobrý deň, volám kvôli inzerátu. Mám záujem o váš byt. Je ešte voľný? Koľko stojí nájom? Môžem prísť pozrieť byt zajtra o piatej? Ďakujem, dovidenia.": [
 "u10",
-428719,
-59037
+483168,
+64032
 ],
 "chlieb": [
 "u11",
 0,
-5747
+6624
 ],
 "mäso": [
 "u11",
-5747,
-6060
+6624,
+6624
 ],
 "ryža": [
 "u11",
-11807,
-5956
+13248,
+6624
 ],
 "zelenina": [
 "u11",
-17763,
-6792
+19872,
+6912
 ],
 "ovocie": [
 "u11",
-24555,
-6583
+26784,
+6624
 ],
 "syr": [
 "u11",
-31138,
-5433
+33408,
+6336
 ],
 "vajce": [
 "u11",
-36571,
-6374
+39744,
+6624
 ],
 "polievka": [
 "u11",
-42945,
-6269
+46368,
+7200
 ],
 "raňajky": [
 "u11",
-49214,
-6687
+53568,
+6912
 ],
 "obed": [
 "u11",
-55901,
-6269
+60480,
+6336
 ],
 "večera": [
 "u11",
-62170,
-6269
+66816,
+6912
 ],
 "jedálny lístok": [
 "u11",
-68439,
-8359
+73728,
+8832
 ],
 "účet": [
 "u11",
-76798,
-6269
+82560,
+6624
 ],
 "čašník": [
 "u11",
-83067,
-6478
+89184,
+7200
 ],
 "chutný": [
 "u11",
-89545,
-6165
+96384,
+6624
 ],
 "sladký": [
 "u11",
-95710,
-6687
+103008,
+6624
 ],
 "Dobrý deň, čo si dáte? Prosím si slepačiu polievku a kurací rezeň s ryžou. A na pitie? Minerálku, prosím. Bude to všetko? Áno. Koľko platím? Deväť eur dvadsať.": [
 "u11",
-102397,
-70217
+109632,
+69024
 ],
 "Dnes máme v akcii jablká. Kilo stojí jedno euro päťdesiat.": [
 "u11",
-172614,
-22674
+178656,
+24192
 ],
 "Dáte si ešte niečo?": [
 "u11",
-195288,
-8777
+202848,
+9696
 ],
 "Chutilo vám?": [
 "u11",
-204065,
-6687
+212544,
+7200
 ],
 "Prosím si polievku a kávu bez cukru.": [
 "u11",
-210752,
-13270
+219744,
+15552
 ],
 "Chcel by som rezervovať stôl pre štyri osoby.": [
 "u11",
-224022,
-14002
+235296,
+18336
 ],
 "Nejem mäso.": [
 "u11",
-238024,
-7001
+253632,
+7488
 ],
 "Ahoj Peter, pozývam ťa v sobotu na večeru. Príď o šiestej k nám domov. Bývame na Hlavnej ulici 27. Uvarím vietnamskú polievku pho a jarné závitky. Máš rád kuracie mäso? Môžeš priniesť fľašu vína. Napíš mi, či prídeš. Teším sa! Minh": [
 "u11",
-245025,
-93100
+261120,
+105024
 ],
 "Prosím si jedálny lístok.": [
 "u11",
-338125,
-10031
+366144,
+11712
 ],
 "Dám si kurací rezeň s ryžou.": [
 "u11",
-348156,
-11389
+377856,
+13344
 ],
 "Zaplatím, prosím.": [
 "u11",
-359545,
-9718
+391200,
+9984
 ],
 "Dobrý deň. Prosím si jedálny lístok. Dám si paradajkovú polievku a kurací rezeň so zemiakmi. Na pitie si prosím minerálku. Ďakujem, bolo to veľmi chutné. Zaplatím, prosím. Môžem platiť kartou?": [
 "u11",
-369263,
-73979
+401184,
+78816
 ],
 "Mám rád vietnamské jedlo, hlavne polievku pho. Doma varím často ryžu s mäsom a zeleninou. Slovenské jedlo mi tiež chutí, napríklad halušky. Na raňajky jem chlieb a pijem čaj. Nemám rád sladké jedlá.": [
 "u11",
-443242,
-67814
+480000,
+78240
 ],
 "cena": [
 "u4",
 0,
-5642
+6336
 ],
 "zľava": [
 "u4",
-5642,
-6060
+6336,
+6912
 ],
 "pokladňa": [
 "u4",
-11702,
-6269
+13248,
+7200
 ],
 "hotovosť": [
 "u4",
-17971,
-6478
+20448,
+7200
 ],
 "karta": [
 "u4",
-24449,
-5956
+27648,
+6624
 ],
 "účtenka": [
 "u4",
-30405,
-6792
+34272,
+6912
 ],
 "drahý": [
 "u4",
-37197,
-6060
+41184,
+6336
 ],
 "lacný": [
 "u4",
-43257,
-6374
+47520,
+6624
 ],
 "oblečenie": [
 "u4",
-49631,
-7001
+54144,
+7488
 ],
 "topánky": [
 "u4",
-56632,
-6687
+61632,
+6912
 ],
 "bunda": [
 "u4",
-63319,
-6060
+68544,
+6336
 ],
 "tričko": [
 "u4",
-69379,
-6269
+74880,
+6912
 ],
 "nohavice": [
 "u4",
-75648,
-6896
+81792,
+6912
 ],
 "šaty": [
 "u4",
-82544,
-5747
+88704,
+6624
 ],
 "taška": [
 "u4",
-88291,
-5851
+95328,
+6912
 ],
 "veľkosť": [
 "u4",
-94142,
-7001
+102240,
+7200
 ],
 "Koľko to stojí?": [
 "u4",
-101143,
-7523
+109440,
+8832
 ],
 "Môžem platiť kartou?": [
 "u4",
-108666,
-9613
+118272,
+10272
 ],
 "Je to príliš drahé.": [
 "u4",
-118279,
-8882
+128544,
+9984
 ],
 "Máte menšiu veľkosť?": [
 "u4",
-127161,
-10031
+138528,
+10272
 ],
 "Môžem si to vyskúšať?": [
 "u4",
-137192,
-9718
+148800,
+11136
 ],
 "Vezmem si to.": [
 "u4",
-146910,
-7732
+159936,
+8352
 ],
 "Hľadám zimnú bundu.": [
 "u4",
-154642,
-8464
+168288,
+9984
 ],
 "Dobrý deň, môžem vám pomôcť? Áno, hľadám zimnú bundu, veľkosť M. Máme túto čiernu a túto modrú. Koľko stojí tá modrá? Šesťdesiatdeväť eur, ale dnes je v zľave za päťdesiatdeväť. Dobre, vezmem si ju. Môžem platiť kartou? Samozrejme.": [
 "u4",
-163106,
-87353
+178272,
+96096
 ],
 "Vážení zákazníci, obchod zatvárame o dvadsať minút, o ôsmej večer.": [
 "u4",
-250459,
-21943
+274368,
+28128
 ],
 "Môžem vám pomôcť?": [
 "u4",
-272402,
-8882
+302496,
+9696
 ],
 "Platíte kartou alebo v hotovosti?": [
 "u4",
-281284,
-12016
+312192,
+14208
 ],
 "Táto bunda je lacnejšia ako tamtá.": [
 "u4",
-293300,
-12957
+326400,
+14496
 ],
 "Chcel by som vrátiť tieto topánky.": [
 "u4",
-306257,
-11076
+340896,
+14496
 ],
 "Dobrý deň, minulý týždeň som si vo vašom internetovom obchode kúpil čierne topánky, veľkosť 41. Bohužiaľ, sú mi malé. Chcel by som ich vymeniť za väčšiu veľkosť, číslo 42. Je to možné? Topánky som nenosil a mám účtenku. Prosím, napíšte mi, ako ich mám poslať späť. Ďakujem. S pozdravom Minh Nguyen": [
 "u4",
-317333,
-108669
+355392,
+121152
 ],
 "Máte väčšiu veľkosť?": [
 "u4",
-426002,
-9509
+476544,
+10848
 ],
 "Dobrý deň, hľadám zimnú bundu. Máte veľkosť L? Páči sa mi táto modrá. Môžem si ju vyskúšať? Je mi dobrá. Koľko stojí? Je v zľave? Dobre, vezmem si ju. Môžem platiť kartou? Ďakujem, dovidenia.": [
 "u4",
-435511,
-85159
+487392,
+81312
 ],
 "Na obrázku je supermarket. Žena nakupuje. Má vozík a v ňom zeleninu a chlieb. Vedľa nej je dieťa. Dieťa chce čokoládu. Vzadu vidím pokladňu a ľudí. Myslím si, že nakupujú na víkend.": [
 "u4",
-520670,
-72307
+568704,
+75744
 ],
 "zastávka": [
 "u6",
 0,
-7523
+7776
 ],
 "križovatka": [
 "u6",
-7523,
-7210
+7776,
+8640
 ],
 "most": [
 "u6",
-14733,
-5851
+16416,
+6336
 ],
 "námestie": [
 "u6",
-20584,
-6896
+22752,
+7200
 ],
 "roh": [
 "u6",
-27480,
-5851
+29952,
+6336
 ],
 "semafor": [
 "u6",
-33331,
-6687
+36288,
+6912
 ],
 "smer": [
 "u6",
-40018,
-5956
+43200,
+6336
 ],
 "vedľa": [
 "u6",
-45974,
-5956
+49536,
+6624
 ],
 "oproti": [
 "u6",
-51930,
-6583
+56160,
+6624
 ],
 "medzi": [
 "u6",
-58513,
-6060
+62784,
+6624
 ],
 "pred": [
 "u6",
-64573,
-5642
+69408,
+6336
 ],
 "za": [
 "u6",
-70215,
-5329
+75744,
+6336
 ],
 "nad": [
 "u6",
-75544,
-5851
+82080,
+6336
 ],
 "pod": [
 "u6",
-81395,
-5433
+88416,
+6336
 ],
 "Ako sa dostanem na stanicu?": [
 "u6",
-86828,
-9613
+94752,
+11712
 ],
 "Choďte rovno a potom doprava.": [
 "u6",
-96441,
-10449
+106464,
+12480
 ],
 "Je to ďaleko odtiaľto?": [
 "u6",
-106890,
-8986
+118944,
+9984
 ],
 "Banka je oproti pošte.": [
 "u6",
-115876,
-9613
+128928,
+10272
 ],
 "Kedy ide ďalší vlak?": [
 "u6",
-125489,
-8777
+139200,
+9984
 ],
 "Musíte prestúpiť.": [
 "u6",
-134266,
-9091
+149184,
+9408
 ],
 "Na križovatke zabočte doľava.": [
 "u6",
-143357,
-11180
+158592,
+14976
 ],
 "Vážení cestujúci, osobný vlak z Trnavy do Bratislavy bude meškať približne pätnásť minút. Vlak príde na tretie nástupište. Ospravedlňujeme sa.": [
 "u6",
-154537,
-46916
+173568,
+59616
 ],
 "Prepáčte, ako sa dostanem na hlavnú stanicu? Choďte rovno po tejto ulici, na druhej križovatke zabočte doprava. Stanica je vedľa pošty. Je to ďaleko? Nie, asi desať minút pešo.": [
 "u6",
-201453,
-58932
+233184,
+70176
 ],
 "Prepáčte, kde je zastávka autobusu?": [
 "u6",
-260385,
-13375
+303360,
+14976
 ],
 "Kedy ide ďalší autobus do centra?": [
 "u6",
-273760,
-11912
+318336,
+13920
 ],
 "Choďte rovno a na križovatke zabočte doľava.": [
 "u6",
-285672,
-13375
+332256,
+19200
 ],
 "Do práce chodím električkou.": [
 "u6",
-299047,
-11703
+351456,
+12192
 ],
 "Vlak do Košíc mešká dvadsať minút.": [
 "u6",
-310750,
-13270
+363648,
+15552
 ],
 "Ahoj Peter, teším sa, že prídeš. Zo stanice choď autobusom číslo 93. Vystúp na tretej zastávke, volá sa Námestie. Potom choď rovno asi sto metrov a pri banke zaboč doľava. Bývam na Hlavnej ulici 27, na druhom poschodí. Cesta trvá asi dvadsať minút. Zavolaj mi, keď budeš na stanici. Minh": [
 "u6",
-324020,
-105848
+379200,
+117312
 ],
 "Prepáčte, ako sa dostanem na stanicu?": [
 "u6",
-429868,
-13061
+496512,
+15552
 ],
 "Jeden lístok do Košíc, prosím.": [
 "u6",
-442929,
-11912
+512064,
+13344
 ],
 "Z ktorého nástupišťa ide vlak?": [
 "u6",
-454841,
-10658
+525408,
+15552
 ],
 "Dobrý deň. Prosím si jeden lístok do Košíc na zajtra. O koľkej ide ranný vlak? Koľko stojí lístok? Z ktorého nástupišťa vlak odchádza? Ďakujem pekne, dovidenia.": [
 "u6",
-465499,
-58828
+540960,
+67392
 ],
 "Na obrázku je autobusová zastávka v meste. Ľudia čakajú na autobus. Jeden muž sa pozerá na hodinky. Myslím si, že autobus mešká. Vpravo prichádza autobus číslo 39. Prší a ľudia majú dáždniky.": [
 "u6",
-524327,
-73143
+608352,
+85248
 ],
 "hlava": [
 "u5",
 0,
-6060
+6624
 ],
 "brucho": [
 "u5",
-6060,
-6374
+6624,
+6624
 ],
 "chrbát": [
 "u5",
-12434,
-6269
+13248,
+6624
 ],
 "zub": [
 "u5",
-18703,
-5329
+19872,
+6336
 ],
 "noha": [
 "u5",
-24032,
-5538
+26208,
+6336
 ],
 "ruka": [
 "u5",
-29570,
-6060
+32544,
+6336
 ],
 "hrdlo": [
 "u5",
-35630,
-5642
+38880,
+6336
 ],
 "lekár": [
 "u5",
-41272,
-6478
+45216,
+6624
 ],
 "lekáreň": [
 "u5",
-47750,
-6792
+51840,
+6912
 ],
 "nemocnica": [
 "u5",
-54542,
-7314
+58752,
+7200
 ],
 "liek": [
 "u5",
-61856,
-5851
+65952,
+6336
 ],
 "horúčka": [
 "u5",
-67707,
-7105
+72288,
+6912
 ],
 "kašeľ": [
 "u5",
-74812,
-5747
+79200,
+6912
 ],
 "nádcha": [
 "u5",
-80559,
-6792
+86112,
+6624
 ],
 "bolesť": [
 "u5",
-87351,
-6583
+92736,
+6912
 ],
 "Bolí ma hlava.": [
 "u5",
-93934,
-7941
+99648,
+8640
 ],
 "Necítim sa dobre.": [
 "u5",
-101875,
-8673
+108288,
+9120
 ],
 "Mám horúčku.": [
 "u5",
-110548,
-8046
+117408,
+8064
 ],
 "Potrebujem lekára.": [
 "u5",
-118594,
-8777
+125472,
+9120
 ],
 "Kde je najbližšia lekáreň?": [
 "u5",
-127371,
-10031
+134592,
+11904
 ],
 "Som alergický na orechy.": [
 "u5",
-137402,
-11285
+146496,
+10848
 ],
 "Ako dlho to trvá?": [
 "u5",
-148687,
-7314
+157344,
+9120
 ],
 "Dobrý deň, čo vás trápi? Dobrý deň, pán doktor. Už tri dni ma bolí hrdlo a mám kašeľ. Máte aj horúčku? Áno, včera večer som mal tridsaťosem päť. Dobre. Predpíšem vám sirup a tabletky. Tabletky užívajte trikrát denne po jedle. Príďte na kontrolu v pondelok.": [
 "u5",
-156001,
-95713
+166464,
+101088
 ],
 "Čo vás bolí?": [
 "u5",
-251714,
-6478
+267552,
+8064
 ],
 "Máte kartu poistenca?": [
 "u5",
-258192,
-9927
+275616,
+9984
 ],
 "Už tri dni ma bolí hrdlo.": [
 "u5",
-268119,
-9613
+285600,
+11424
 ],
 "Potrebujem sa objednať k lekárovi.": [
 "u5",
-277732,
-11598
+297024,
+14208
 ],
 "Užívajte liek trikrát denne po jedle.": [
 "u5",
-289330,
-12225
+311232,
+14976
 ],
 "Dobrý deň, pán Kováč, dnes nemôžem prísť do práce. Som chorý. Mám horúčku a bolí ma hrdlo. O deviatej idem k lekárovi. Myslím si, že budem doma do piatka. V pondelok prídem do práce. Potvrdenie od lekára prinesiem. Ďakujem za pochopenie. Minh Nguyen": [
 "u5",
-301555,
-95295
+326208,
+97248
 ],
 "Už tri dni mám horúčku a kašeľ.": [
 "u5",
-396850,
-11598
+423456,
+14688
 ],
 "Ako často mám užívať tento liek?": [
 "u5",
-408448,
-11076
+438144,
+14496
 ],
 "Dobrý deň, volám sa Minh Nguyen. Potrebujem sa objednať k pani doktorke. Bolí ma brucho a mám horúčku. Kedy môžem prísť? Zajtra o ôsmej? Áno, to mi vyhovuje. Mám si niečo priniesť? Dobre, prinesiem kartu poistenca. Ďakujem, dovidenia.": [
 "u5",
-419524,
-90593
+452640,
+91872
 ],
 "Na obrázku je čakáreň u lekára. Sedia tam ľudia a čakajú. Žena kašle, asi je chorá. Starý pán číta časopis. Pri dverách stojí sestrička a volá pacienta. Myslím si, že ľudia čakajú dlho.": [
 "u5",
-510117,
-70844
+544512,
+78240
 ],
 "zamestnanie": [
 "u7",
 0,
-7419
+8352
 ],
 "kolega": [
 "u7",
-7419,
-6060
+8352,
+6624
 ],
 "šéf": [
 "u7",
-13479,
-6165
+14976,
+6624
 ],
 "plat": [
 "u7",
-19644,
-5956
+21600,
+6336
 ],
 "zmluva": [
 "u7",
-25600,
-6269
+27936,
+6912
 ],
 "stretnutie": [
 "u7",
-31869,
-7001
+34848,
+7488
 ],
 "skúsenosť": [
 "u7",
-38870,
-7732
+42336,
+8064
 ],
 "úrad": [
 "u7",
-46602,
-6269
+50400,
+6336
 ],
 "povolenie na pobyt": [
 "u7",
-52871,
-8464
+56736,
+9408
 ],
 "cestovný pas": [
 "u7",
-61335,
-8568
+66144,
+8352
 ],
 "formulár": [
 "u7",
-69903,
-6687
+74496,
+6912
 ],
 "podpis": [
 "u7",
-76590,
-6478
+81408,
+6624
 ],
 "adresa": [
 "u7",
-83068,
-6374
+88032,
+6624
 ],
 "termín": [
 "u7",
-89442,
-6478
+94656,
+6624
 ],
 "Pracujem ako kuchár.": [
 "u7",
-95920,
-9404
+101280,
+9696
 ],
 "Kde pracujete?": [
 "u7",
-105324,
-7628
+110976,
+8064
 ],
 "Potrebujem si predĺžiť pobyt.": [
 "u7",
-112952,
-10971
+119040,
+12768
 ],
 "Kde to mám podpísať?": [
 "u7",
-123923,
-8882
+131808,
+9984
 ],
 "Môžete to zopakovať?": [
 "u7",
-132805,
-9718
+141792,
+10560
 ],
 "Hovorte pomalšie, prosím.": [
 "u7",
-142523,
-11076
+152352,
+11712
 ],
 "Mám termín o desiatej.": [
 "u7",
-153599,
-10240
+164064,
+10560
 ],
 "Dobrý deň, prišiel som predĺžiť povolenie na pobyt. Dobrý deň. Máte pas, fotografiu a pracovnú zmluvu? Áno, tu sú. Ešte potrebujem potvrdenie o ubytovaní. To nemám so sebou. Prineste ho, prosím, do piatka. Tu vyplňte tento formulár a podpíšte sa.": [
 "u7",
-163839,
-91533
+174624,
+96096
 ],
 "Volám sa Hoa. Pracujem ako predavačka v obchode s potravinami. Pracujem päť dní v týždni, od siedmej do tretej. Práca sa mi páči, lebo mám dobrých kolegov.": [
 "u7",
-255372,
-51409
+270720,
+61248
 ],
 "Aké je vaše zamestnanie?": [
 "u7",
-306781,
-9718
+331968,
+11136
 ],
 "Môžete to, prosím, vyplniť?": [
 "u7",
-316499,
-12957
+343104,
+12768
 ],
 "Chcel by som predĺžiť povolenie na pobyt.": [
 "u7",
-329456,
-12957
+355872,
+17280
 ],
 "Tri roky pracujem ako kuchár v reštaurácii.": [
 "u7",
-342413,
-14733
+373152,
+18624
 ],
 "Mohli by ste mi pomôcť?": [
 "u7",
-357146,
-9718
+391776,
+10272
 ],
 "Dobrý deň, volám sa Minh Nguyen a mám tridsaťpäť rokov. Píšem vám, lebo mám záujem o prácu kuchára vo vašej reštaurácii. Som z Vietnamu a na Slovensku žijem päť rokov. Štyri roky som pracoval ako kuchár v Bratislave. Hovorím po slovensky na úrovni A2 a trochu po anglicky. Môžem začať od mája. V prílohe posielam životopis. Teším sa na vašu odpoveď. S pozdravom Minh Nguyen": [
 "u7",
-366864,
-123716
+402048,
+154272
 ],
 "Pracujem ako kuchár v reštaurácii.": [
 "u7",
-490580,
-12539
+556320,
+15264
 ],
 "Prepáčte, môžete to zopakovať?": [
 "u7",
-503119,
-12539
+571584,
+13344
 ],
 "Pracujem ako kuchár vo vietnamskej reštaurácii v Bratislave. Pracujem tam tri roky. Do práce chodím o deviatej a končím o šiestej. Varím polievky a hlavné jedlá. Mám dobrých kolegov a práca sa mi páči. Vo Vietname som pracoval v hoteli.": [
 "u7",
-515658,
-77636
+584928,
+90528
 ],
 "Dobrý deň. Chcel by som predĺžiť povolenie na pobyt. Aké doklady potrebujem? Mám pas, pracovnú zmluvu a potvrdenie o ubytovaní. Musím vyplniť formulár? Kde sa mám podpísať? Kedy bude nový doklad hotový? Ďakujem pekne, dovidenia.": [
 "u7",
-593294,
-83174
+675456,
+89088
 ],
 "včera": [
 "u2",
 0,
-5224
+6624
 ],
 "minulý týždeň": [
 "u2",
-5224,
-8359
+6624,
+8832
 ],
 "minulý rok": [
 "u2",
-13583,
-7105
+15456,
+7200
 ],
 "predtým": [
 "u2",
-20688,
-6583
+22656,
+6624
 ],
 "potom": [
 "u2",
-27271,
-6165
+29280,
+6336
 ],
 "už": [
 "u2",
-33436,
-5538
+35616,
+6336
 ],
 "ešte": [
 "u2",
-38974,
-6060
+41952,
+6624
 ],
 "Bol som doma.": [
 "u2",
-45034,
-7001
+48576,
+7776
 ],
 "Včera som pracoval.": [
 "u2",
-52035,
-8046
+56352,
+10272
 ],
 "Kúpil som chlieb.": [
 "u2",
-60081,
-8464
+66624,
+9120
 ],
 "Videl som dobrý film.": [
 "u2",
-68545,
-9091
+75744,
+10272
 ],
 "Čo si robil včera?": [
 "u2",
-77636,
-8359
+86016,
+9696
 ],
 "Boli sme v reštaurácii.": [
 "u2",
-85995,
-10031
+95712,
+11712
 ],
 "Ešte som neraňajkoval.": [
 "u2",
-96026,
-9509
+107424,
+11424
 ],
 "Minulý rok som bol na Slovensku.": [
 "u2",
-105535,
-11703
+118848,
+13632
 ],
 "Už som to urobil.": [
 "u2",
-117238,
-8046
+132480,
+9696
 ],
 "Nemal som čas.": [
 "u2",
-125284,
-8359
+142176,
+8640
 ],
 "Kde si bola?": [
 "u2",
-133643,
-6896
+150816,
+7488
 ],
 "Učil som sa po slovensky.": [
 "u2",
-140539,
-10031
+158304,
+11424
 ],
 "Bolo to veľmi dobré.": [
 "u2",
-150570,
-9404
+169728,
+9696
 ],
 "Prišiel som neskoro.": [
 "u2",
-159974,
-8673
+179424,
+9984
 ],
 "Ahoj Peter, čo si robil včera? Dopoludnia som pracoval a poobede som bol s manželkou v meste. Kúpili sme darček pre syna. A večer? Večer sme boli v kine. Film bol veľmi dobrý.": [
 "u2",
-168647,
-61336
+189408,
+68544
 ],
 "Volám sa Hoa. Na Slovensko som prišla v roku dvetisíc devätnásť. Najprv som bývala v Nitre, teraz bývam v Bratislave.": [
 "u2",
-229983,
-39184
+257952,
+51552
 ],
 "Čo ste robili cez víkend?": [
 "u2",
-269167,
-10136
+309504,
+11136
 ],
 "Kedy ste prišli na Slovensko?": [
 "u2",
-279303,
-10867
+320640,
+12192
 ],
 "Včera som pracoval do šiestej.": [
 "u2",
-290170,
-10762
+332832,
+13632
 ],
 "Minulý víkend sme boli na výlete.": [
 "u2",
-300932,
-12434
+346464,
+14208
 ],
 "Na Slovensko som prišiel pred piatimi rokmi.": [
 "u2",
-313366,
-14002
+360672,
+19488
 ],
 "Ahoj Peter, ako sa máš? Minulý víkend som bol s rodinou v Banskej Štiavnici. Išli sme autom. V sobotu sme sa prechádzali po meste a obedovali sme v peknej reštaurácii. Počasie bolo dobré, bolo teplo a svietilo slnko. V nedeľu sme boli pri jazere a deti plávali. Večer sme prišli domov. Bol to krásny výlet. A čo si robil ty? Minh": [
 "u2",
-327368,
-116715
+380160,
+131136
 ],
 "Včera som vstal o šiestej. Ráno som išiel do práce autobusom. Pracoval som do štvrtej. Po práci som bol v obchode a kúpil som zeleninu a mäso. Večer som varil večeru a potom som sa učil slovenčinu. Spať som išiel o jedenástej.": [
 "u2",
-444083,
-75546
+511296,
+88608
 ],
 "Minulý rok v lete som bol na dovolenke vo Vietname. Bol som tam tri týždne s manželkou a deťmi. Navštívili sme mojich rodičov. Jedli sme veľa dobrého jedla. Bolo veľmi teplo. Deťom sa páčilo more. Bola to pekná dovolenka.": [
 "u2",
-519629,
-76696
+599904,
+83520
 ],
 "zajtra": [
 "u3",
 0,
-6478
+6912
 ],
 "budúci týždeň": [
 "u3",
-6478,
-8882
+6912,
+9120
 ],
 "budúci rok": [
 "u3",
-15360,
-7523
+16032,
+7488
 ],
 "čoskoro": [
 "u3",
-22883,
-6374
+23520,
+6912
 ],
 "neskôr": [
 "u3",
-29257,
-6687
+30432,
+6624
 ],
 "dovolenka": [
 "u3",
-35944,
-6583
+37056,
+7200
 ],
 "plán": [
 "u3",
-42527,
-5851
+44256,
+6624
 ],
 "Zajtra budem pracovať.": [
 "u3",
-48378,
-9613
+50880,
+10848
 ],
 "Pôjdem do obchodu.": [
 "u3",
-57991,
-8673
+61728,
+8832
 ],
 "Čo budeš robiť zajtra?": [
 "u3",
-66664,
-8673
+70560,
+10848
 ],
 "Budeme doma.": [
 "u3",
-75337,
-7105
+81408,
+7200
 ],
 "Zavolám ti neskôr.": [
 "u3",
-82442,
-8882
+88608,
+9696
 ],
 "Uvidíme sa zajtra.": [
 "u3",
-91324,
-9091
+98304,
+10272
 ],
 "Budúci rok pôjdem do Vietnamu.": [
 "u3",
-100415,
-11494
+108576,
+12192
 ],
 "Chcem sa učiť po slovensky.": [
 "u3",
-111909,
-9927
+120768,
+11712
 ],
 "Musím ísť do práce.": [
 "u3",
-121836,
-10031
+132480,
+10272
 ],
 "Nemôžem prísť.": [
 "u3",
-131867,
-8568
+142752,
+9120
 ],
 "Chcel by som kávu.": [
 "u3",
-140435,
-7941
+151872,
+9408
 ],
 "Musíš to skúsiť.": [
 "u3",
-148376,
-9091
+161280,
+9696
 ],
 "Môžeme sa stretnúť?": [
 "u3",
-157467,
-9300
+170976,
+9984
 ],
 "Ahoj Jana, čo budeš robiť cez víkend? V sobotu budem upratovať a v nedeľu pôjdem k rodičom do Trnavy. A ty? Ja pôjdem v sobotu na futbal a v nedeľu budem doma. Tak sa uvidíme v pondelok v práci.": [
 "u3",
-166767,
-61544
+180960,
+75744
 ],
 "Predpoveď počasia na zajtra: ráno bude hmla, cez deň bude slnečno a teploty vystúpia na dvadsaťštyri stupňov. Večer bude pršať.": [
 "u3",
-228311,
-40438
+256704,
+52032
 ],
 "Prídete zajtra na stretnutie?": [
 "u3",
-268749,
-10971
+308736,
+12192
 ],
 "Čo budete robiť v lete?": [
 "u3",
-279720,
-9300
+320928,
+10560
 ],
 "Zajtra budem pracovať od ôsmej.": [
 "u3",
-289020,
-11494
+331488,
+13920
 ],
 "V sobotu pôjdeme do kina.": [
 "u3",
-300514,
-10031
+345408,
+11424
 ],
 "Zavolám ti dnes večer.": [
 "u3",
-310545,
-9404
+356832,
+10848
 ],
 "Dobrý deň, Katarína, ďakujem za pozvanie na firemný piknik. Rád prídem. Prídem s manželkou a dvoma deťmi, spolu budeme štyria. Prinesiem vietnamské jarné závitky a ovocie. Deti sa tešia na futbal. Chcem sa opýtať, či je pri jazere parkovisko. Pôjdeme totiž autom. Manželka upečie koláč. Ešte raz ďakujem za pozvanie. Teším sa na piatok. S pozdravom Minh": [
 "u3",
-319949,
-128627
+367680,
+145632
 ],
 "Čo budete robiť cez víkend?": [
 "u3",
-448576,
-10762
+513312,
+11712
 ],
 "V sobotu ráno budem dlho spať. Potom pôjdem nakupovať a uvarím obed. Poobede pôjdeme s rodinou do parku. Večer budeme pozerať film. V nedeľu navštívime kamarátov. Ak bude pekne, pôjdeme na výlet.": [
 "u3",
-459338,
-69381
+525024,
+77376
 ],
 "Chcem zostať na Slovensku. Budúci rok chcem urobiť skúšku zo slovenčiny. Plánujem nájsť lepšiu prácu. Chcel by som si otvoriť malú reštauráciu. Moje deti budú chodiť do slovenskej školy. V lete pôjdeme na dovolenku do Vietnamu.": [
 "u3",
-528719,
-71784
+602400,
+89088
 ],
 "šport": [
 "u12",
 0,
-6687
+6624
 ],
 "futbal": [
 "u12",
-6687,
-6165
+6624,
+6624
 ],
 "plávanie": [
 "u12",
-12852,
-6896
+13248,
+7488
 ],
 "kino": [
 "u12",
-19748,
-5433
+20736,
+6336
 ],
 "hudba": [
 "u12",
-25181,
-5747
+27072,
+6336
 ],
 "kniha": [
 "u12",
-30928,
-5433
+33408,
+6336
 ],
 "výlet": [
 "u12",
-36361,
-6478
+39744,
+6624
 ],
 "voľný čas": [
 "u12",
-42839,
-7628
+46368,
+7776
 ],
 "škola": [
 "u12",
-50467,
-6269
+54144,
+6624
 ],
 "kurz": [
 "u12",
-56736,
-6165
+60768,
+6336
 ],
 "skúška": [
 "u12",
-62901,
-6792
+67104,
+7200
 ],
 "učiteľ": [
 "u12",
-69693,
-6269
+74304,
+6912
 ],
 "študent": [
 "u12",
-75962,
-6792
+81216,
+6912
 ],
 "úloha": [
 "u12",
-82754,
-5642
+88128,
+6624
 ],
 "jazyk": [
 "u12",
-88396,
-6374
+94752,
+6624
 ],
 "certifikát": [
 "u12",
-94770,
-7732
+101376,
+7776
 ],
 "Čo robíš vo voľnom čase, Tomáš? Veľmi rád športujem. V utorok a vo štvrtok hrám futbal a cez víkend chodím plávať. A máš rád hudbu? Áno, rád počúvam hudbu, ale nehrám na nič. A ty? Ja rada čítam a chodím do kina.": [
 "u12",
-102502,
-77636
+109152,
+86016
 ],
 "Dobrý deň, chcel by som dva lístky na film Dlhá cesta o pol šiestej. Nech sa páči. Rad sedem, miesta štyri a päť. Štrnásť eur, prosím.": [
 "u12",
-180138,
-49215
+195168,
+55392
 ],
 "Čo rád robíte vo voľnom čase?": [
 "u12",
-229353,
-10449
+250560,
+12768
 ],
 "Pôjdeš s nami v sobotu do kina?": [
 "u12",
-239802,
-10553
+263328,
+12768
 ],
 "Vo voľnom čase rád čítam knihy.": [
 "u12",
-250355,
-12330
+276096,
+14208
 ],
 "Tento film sa mi páči.": [
 "u12",
-262685,
-9613
+290304,
+10560
 ],
 "Dvakrát do týždňa sa učím slovenčinu.": [
 "u12",
-272298,
-13166
+300864,
+16992
 ],
 "Dobrý deň, volám sa Minh Nguyen a som z Vietnamu. Chcel by som sa prihlásiť na kurz slovenčiny, úroveň A2, od 5. septembra. Slovenčinu sa učím jeden rok a mám certifikát A1. Potrebujem na kurz učebnicu? Môžem zaplatiť prevodom na účet? Prosím, pošlite mi viac informácií. Ďakujem. S pozdravom Minh Nguyen": [
 "u12",
-285464,
-106580
+317856,
+129216
 ],
 "Vo voľnom čase rád čítam a plávam.": [
 "u12",
-392044,
-13270
+447072,
+16128
 ],
 "Páči sa mi slovenská hudba.": [
 "u12",
-405314,
-10240
+463200,
+12192
 ],
 "Dva lístky na film o ôsmej, prosím.": [
 "u12",
-415554,
-13688
+475392,
+15264
 ],
 "Vo voľnom čase rád varím a počúvam hudbu. Cez víkend chodím s rodinou do parku alebo na výlet. Niekedy hrám s kamarátmi futbal. Večer rád pozerám filmy. Tiež sa učím slovenčinu, dvakrát do týždňa chodím na kurz.": [
 "u12",
-429242,
-67918
+490656,
+84384
 ],
 "Na obrázku je park. Je nedeľa a svieti slnko. Deti hrajú futbal. Na lavičke sedia muž a žena a jedia zmrzlinu. Vzadu beží muž so psom. Všetci majú voľný čas. Páči sa mi tento obrázok, lebo ľudia sú veselí.": [
 "u12",
-497160,
-76904
+575040,
+84384
 ],
 "veľký": [
 "u8",
 0,
-6478
+6624
 ],
 "malý": [
 "u8",
-6478,
-5956
+6624,
+6336
 ],
 "nový": [
 "u8",
-12434,
-6269
+12960,
+6336
 ],
 "starý": [
 "u8",
-18703,
-6269
+19296,
+6624
 ],
 "rýchly": [
 "u8",
-24972,
-6165
+25920,
+6624
 ],
 "pomalý": [
 "u8",
-31137,
-6165
+32544,
+6624
 ],
 "pekný": [
 "u8",
-37302,
-5956
+39168,
+6336
 ],
 "ťažký": [
 "u8",
-43258,
-6269
+45504,
+7200
 ],
 "počasie": [
 "u8",
-49527,
-6583
+52704,
+7200
 ],
 "slnko": [
 "u8",
-56110,
-6374
+59904,
+6624
 ],
 "dážď": [
 "u8",
-62484,
-6060
+66528,
+6912
 ],
 "sneh": [
 "u8",
-68544,
-6060
+73440,
+6336
 ],
 "vietor": [
 "u8",
-74604,
-6583
+79776,
+6624
 ],
 "búrka": [
 "u8",
-81187,
-6583
+86400,
+6624
 ],
 "oblak": [
 "u8",
-87770,
-6269
+93024,
+6624
 ],
 "Dnes je pekné počasie.": [
 "u8",
-94039,
-9927
+99648,
+10272
 ],
 "Vonku prší.": [
 "u8",
-103966,
-7941
+109920,
+8064
 ],
 "Bratislava je väčšia ako Košice.": [
 "u8",
-111907,
-11912
+117984,
+14496
 ],
 "Tento byt je lacnejší.": [
 "u8",
-123819,
-9927
+132480,
+10848
 ],
 "Je mi zima.": [
 "u8",
-133746,
-6269
+143328,
+7488
 ],
 "Zajtra bude teplejšie.": [
 "u8",
-140015,
-8986
+150816,
+10848
 ],
 "Páči sa mi toto mesto.": [
 "u8",
-149001,
-9091
+161664,
+10272
 ],
 "Ako sa ti páči Slovensko? Veľmi. Je to malá, ale pekná krajina. Páčia sa mi hory a staré mestá. A počasie? V lete je príjemne, ale zima je pre mňa príliš studená. Vo Vietname je teplejšie.": [
 "u8",
-158092,
-68754
+171936,
+74880
 ],
 "Môj nový byt je väčší ako starý. Má tri izby a veľký balkón. Je ale drahší, platím sedemsto eur mesačne.": [
 "u8",
-226846,
-38870
+246816,
+43680
 ],
 "Aké je dnes počasie?": [
 "u8",
-265716,
-8882
+290496,
+9984
 ],
 "Ako sa vám páči Bratislava?": [
 "u8",
-274598,
-10136
+300480,
+13056
 ],
 "Dnes je zima a fúka vietor.": [
 "u8",
-284734,
-10971
+313536,
+11712
 ],
 "Môj nový byt je väčší ako starý.": [
 "u8",
-295705,
-12121
+325248,
+14688
 ],
 "V lete je na Slovensku teplo.": [
 "u8",
-307826,
-10449
+339936,
+12768
 ],
 "Na obrázku je mesto v zime. Sneží a je zima. Pred domom sú tri deti. Stavajú veľkého snehuliaka a smejú sa. Majú teplé bundy a čiapky. Vpravo ide žena v červenom kabáte. Má malého psa. Vzadu vidím domy a stromy, všetko je biele. Myslím si, že je víkend, lebo deti nie sú v škole. Obrázok sa mi páči.": [
 "u8",
-318275,
-109401
+352704,
+116160
 ],
 "Dnes je pekne a svieti slnko.": [
 "u8",
-427676,
-11285
+468864,
+11904
 ],
 "V zime je na Slovensku zima a sneží.": [
 "u8",
-438961,
-12748
+480768,
+16992
 ],
 "Vo Vietname je teplejšie ako na Slovensku. V lete je tam veľmi horúco a často prší. Sneh tam nie je. Na Slovensku sú štyri ročné obdobia. V zime je zima a sneží. Mám rád jar, lebo je teplo a všetko kvitne.": [
 "u8",
-451709,
-70113
+497760,
+80448
 ],
 "Bývam v Bratislave. Je to hlavné mesto Slovenska. Mesto nie je veľmi veľké, ale je pekné. V centre je staré mesto a hrad. Cez mesto tečie rieka Dunaj. Sú tu dobré obchody a reštaurácie. Páči sa mi tu, ale byty sú drahé.": [
 "u8",
-521822,
-80039
+578208,
+83232
 ],
 "Vážení zákazníci, dnes máme zľavu dvadsať percent na všetko ovocie a zeleninu.": [
 "exam",
 0,
-24869
+32256
 ],
 "Rýchlik do Žiliny odchádza z druhého nástupišťa o desať minút.": [
 "exam",
-24869,
-18913
+32256,
+27264
 ],
 "Ďalší pacient, prosím. Pani Horváthová, nech sa páči do ambulancie.": [
 "exam",
-43782,
-25600
+59520,
+29184
 ],
 "Milí diváci, film sa začne o päť minút. Prosíme, vypnite si mobilné telefóny.": [
 "exam",
-69382,
-29153
+88704,
+31488
 ],
 "Ďalšia zastávka: Hlavná stanica. Prestup na autobusy a vlaky.": [
 "exam",
-98535,
-24346
+120192,
+27840
 ],
 "Dnes do práce nezabudnite dáždnik. Celý deň bude pršať a fúkať vietor.": [
 "exam",
-122881,
-24451
+148032,
+28416
 ],
 "Moje telefónne číslo je nula deväť nula päť, tri štyri päť, šesť sedem osem.": [
 "exam",
-147332,
-21525
+176448,
+30624
 ],
 "Stretneme sa vo štvrtok o pol siedmej pred kinom.": [
 "exam",
-168857,
-14733
+207072,
+19488
 ],
 "Lístok do Košíc stojí osemnásť eur päťdesiat.": [
 "exam",
-183590,
-16509
+226560,
+19488
 ],
 "Bývam na Školskej ulici číslo štrnásť.": [
 "exam",
-200099,
-14420
+246048,
+18048
 ],
 "Pani doktorka dnes ordinuje do dvanástej.": [
 "exam",
-214519,
-14106
+264096,
+16992
 ],
 "Môj syn sa narodil v roku dvetisíc pätnásť.": [
 "exam",
-228625,
-14733
+281088,
+18912
 ],
 "Dobrý deň, čo si želáte?": [
 "exam",
-243358,
-10867
+300000,
+11424
 ],
 "Prepáčte, je tu voľné?": [
 "exam",
-254225,
-9822
+311424,
+10560
 ],
 "Ako dlho ste na Slovensku?": [
 "exam",
-264047,
-9195
+321984,
+10848
 ],
 "Chcete platiť kartou?": [
 "exam",
-273242,
-8777
+332832,
+9408
 ],
 "Môžete hovoriť pomalšie?": [
 "exam",
-282019,
-10031
+342240,
+11424
 ],
 "Dobrý deň, jazyková škola, prosím? Dobrý deň, volám sa Lan Tranová. Chcela by som sa prihlásiť na kurz slovenčiny. Aký kurz hľadáte? Úroveň A2, najlepšie večer, lebo cez deň pracujem. Máme večerný kurz v pondelok a v stredu od šiestej do pol ôsmej. Začína sa druhého októbra. A koľko stojí? Dvesto eur za tri mesiace. Učebnica je v cene. Dobre. Môžem zaplatiť kartou? Áno, kartou alebo prevodom na účet. A kde je škola? Na Obchodnej ulici číslo dvanásť, blízko zastávky električky. Ďakujem, prídem sa zapísať zajtra poobede. Budeme vás čakať. Dovidenia.": [
 "exam",
-292050,
-205636
+353664,
+223680
 ],
 "Na obrázku je trh. Je sobota ráno a svieti slnko. Starší muž predáva zeleninu a ovocie. Má paradajky, zemiaky, jablká a hrušky. Pred ním stojí mladá žena s košíkom. Kupuje jablká. Vedľa nej je malý chlapec. V ruke má koláč. Vzadu sú ďalší ľudia. Myslím si, že žena nakupuje na víkend. Trh sa mi páči, lebo ovocie je čerstvé.": [
 "exam",
-497686,
-126015
+577344,
+133344
 ],
 "Ahoj Peter, ďakujem za e-mail. Áno, mám novú prácu. Od septembra pracujem ako kuchár v hoteli v centre mesta. Práca je zaujímavá a kolegovia sú milí. Pracujem od pondelka do piatka, od siedmej do tretej. Plat je lepší ako predtým, ale práce je veľa. Cez víkend mám voľno. Môžeme sa stretnúť v sobotu o piatej v kaviarni pri stanici? Ak nemôžeš, napíš mi, kedy máš čas. Teším sa na teba. Maj sa pekne, Minh": [
 "exam",
-623701,
-137718
+710688,
+160416
 ],
 "Dobrý deň. Volám sa Minh Nguyen. Bolí ma zub a potrebujem sa objednať k zubárovi. Kedy máte voľný termín? Zajtra o desiatej? To mi vyhovuje. Koľko stojí vyšetrenie? Mám si priniesť kartu poistenca? Dobre, ďakujem pekne. Dovidenia zajtra.": [
 "exam",
-761419,
-92578
+871104,
+93312
 ],
 "Na obrázku je železničná stanica. Na nástupišti stojí rodina s kuframi. Otec sa pozerá na tabuľu s odchodmi vlakov. Mama drží dieťa za ruku. Dieťa má plyšového medveďa. Vľavo prichádza vlak. Myslím si, že rodina cestuje na dovolenku. Aj ja rád cestujem vlakom.": [
 "exam",
-853997,
-92160
+964416,
+108384
 ]
 }

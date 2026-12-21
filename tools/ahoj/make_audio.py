@@ -1,21 +1,20 @@
-"""Records every Slovak text of ahoj/content.json with the Piper voice "lili" (CC0).
+"""Records every Slovak text of ahoj/content.json with Supertonic 3, preset voice M1.
 
 Writes one pack of concatenated MP3 clips per unit (ahoj/audio/<unit>.bin) and
 ahoj/audio/index.json: {text: [pack, offset, length]}.
 
-Usage: python make_audio.py sk_SK-lili-medium.onnx [wav dir to keep]
+Usage: python make_audio.py [wav dir to keep]
 """
 import json
 import subprocess
 import sys
-import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from piper_tts import PiperVoice, SynthesisConfig
+from supertonic import TTS
 
 ROOT = Path(__file__).resolve().parents[2] / "ahoj"
-RATE = 22050
+RATE = 24000
 
 
 def task_texts(task):
@@ -39,17 +38,10 @@ def packs(content):
         yield name, fresh
 
 
-def record(voice, text, path):
-    config = SynthesisConfig(length_scale=1.15, noise_scale=0.5, noise_w_scale=0.333)
+def record(tts, style, text, path):
     spoken = text if text[-1] in ".!?" else text + "."
-    pause = b"\0\0" * int(RATE * 0.35)
-    with wave.open(str(path), "wb") as out:
-        out.setnchannels(1)
-        out.setsampwidth(2)
-        out.setframerate(RATE)
-        out.writeframes(b"\0\0" * int(RATE * 0.05))
-        for chunk in voice.synthesize(spoken, config):
-            out.writeframes(chunk.audio_int16_bytes + pause)
+    audio, _ = tts.synthesize(spoken, voice_style=style, lang="sk", speed=0.9, silence_duration=0.4)
+    tts.save_audio(audio, str(path))
 
 
 def encode(path):
@@ -60,14 +52,15 @@ def encode(path):
 
 
 def main():
-    voice = PiperVoice.load(sys.argv[1])
-    wavs = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/ahoj-wav")
+    tts = TTS(auto_download=True)
+    style = tts.get_voice_style(voice_name="M1")
+    wavs = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/ahoj-wav")
     wavs.mkdir(parents=True, exist_ok=True)
     index = {}
     for name, texts in packs(json.loads((ROOT / "content.json").read_text("utf-8"))):
         paths = [wavs / f"{name}-{i:03}.wav" for i in range(len(texts))]
         for text, path in zip(texts, paths):
-            record(voice, text, path)
+            record(tts, style, text, path)
         blob = b""
         with ThreadPoolExecutor(4) as pool:
             for text, mp3 in zip(texts, pool.map(encode, paths)):
