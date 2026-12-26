@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- speech bubble -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,34h40a8,8 0,0 1,8 8v20a8,8 0,0 1,-8 8H56l-12,10v-10h-10a8,8 0,0 1,-8 -8V42a8,8 0,0 1,8 -8z" />
+    <!-- letter A -->
+    <path
+        android:fillColor="#F2A93B"
+        android:pathData="M54,40l-11,24h6l2,-5h6l2,5h6zM53,54l1,-4l1,4z" />
+</vector>
